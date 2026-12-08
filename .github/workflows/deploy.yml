@@ -1,15 +1,14 @@
 name: Deploy to GitHub Pages
 
 on:
-
   push:
     branches: [main]
 
+  # Triggered by the posts submodule repo when new commits are pushed there
+  repository_dispatch:
+    types: [posts-updated]
 
-  schedule:
-    - cron: "*/15 * * * *"
-
-
+  # Manual rebuilds from the Actions tab
   workflow_dispatch:
 
 
